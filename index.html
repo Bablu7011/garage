@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishwakarma Work Shop - Motorcycle Garage</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #d32f2f; /* Red */
+            --secondary-color: #f57c00; /* Orange */
+            --dark-bg: #212121;
+            --light-bg: #f4f4f4;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--white);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Menu Toggle */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+        }
+
+        .btn-map {
+            background: #4285F4; /* Google Maps Blue */
+            margin-top: 15px;
+        }
+        
+        .btn-map:hover {
+            background: #3367d6;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-bg);
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-bg {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .service-card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- LOCATION SECTION --- */
+        .location-bg {
+            background-color: var(--white);
+        }
+
+        .location-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .map-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .map-box img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            transition: opacity 0.3s;
+        }
+
+        .map-box a {
+            display: block;
+            position: relative;
+        }
+        
+        .map-box a:hover img {
+            opacity: 0.8;
+            border-color: var(--primary-color);
+        }
+
+        .map-hint {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item span {
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: rgba(0,0,0,0.95);
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Vishwakarma Work Shop</div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>विश्वकर्मा वर्क शॉप</h1>
+        <h2>Expert Repairs & Service Garage</h2>
+        <p>हमारे यहाँ सभी प्रकार की बाइक और मोटरसाइकिल की तसल्लीबक्श सर्विसिंग की जाती है। <br> भरोसेमंद काम, वाजिब दाम।</p>
+        <a href="#contact" class="btn">अभी संपर्क करें (Call Now)</a>
+    </section>
+
+    <section id="about" class="section">
+        <center><div class="section-title">Hamare Bare Mein (About Us)</div></center>
+        <div class="about-container">
+            <div class="about-img">
+                <img src="cover.png" alt="Vishwakarma Workshop Logo">
+            </div>
+            <div class="about-text">
+                <h3>आपका भरोसा, हमारी पहचान</h3>
+                <p><strong>नमस्ते! (Namaste)</strong></p>
+                <p>Vishwakarma Work Shop में आपका स्वागत है। हम पिछले कई सालों से आपकी सेवा में हैं। चाहे आपकी बाइक स्टार्ट नहीं हो रही हो, या इंजन में आवाज़ आ रही हो, हमारे पास हर समस्या का समाधान है।</p>
+                <br>
+                <p>✅ <strong>Expert Mechanics:</strong> हमारे पास अनुभवी मिस्त्री हैं।</p>
+                <p>✅ <strong>Genuine Parts:</strong> हम असली पार्ट्स का उपयोग करते हैं।</p>
+                <p>✅ <strong>Quick Service:</strong> समय पर काम पूरा करके देते हैं।</p>
+                <br>
+                <p style="color: #666; font-style: italic;">"Village ho ya city, humari service hai sabse best."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section services-bg">
+        <center><div class="section-title">Humari Services</div></center>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3>Bike Servicing</h3>
+                <p>पूरी बाइक की सर्विसिंग (Full Servicing), ऑइल चेंज, और धुलाई।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Engine Repair</h3>
+                <p>इंजन का काम (Engine work), गियर बॉक्स और क्लच प्लेट रिपेयर।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚲</div>
+                <h3>Tyre & Puncture</h3>
+                <p>टायर बदलना, पंचर बनाना और हवा चेक करना।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔋</div>
+                <h3>Electrical Works</h3>
+                <p>लाइट, हॉर्न, बैटरी और वायरिंग की रिपेयरिंग।</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <center><div class="section-title">Kaam Ki Jhalak (Gallery)</div></center>
+        <p style="text-align: center; margin-bottom: 20px;">हमारे वर्कशॉप की कुछ तस्वीरें देखें:</p>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="1.jpg" alt="Bike Repair"></div>
+            <div class="gallery-item"><img src="2.jpg" alt="Engine Work"></div>
+            <div class="gallery-item"><img src="3.jpg" alt="Workshop Interior"></div>
+            <div class="gallery-item"><img src="4.jpg" alt="Mechanic Working"></div>
+            <div class="gallery-item"><img src="5.jpg" alt="Air Compressor"></div>
+            <div class="gallery-item"><img src="6.jpg" alt="Cleaning Parts"></div>
+            <div class="gallery-item"><img src="7.jpg" alt="Outside View"></div>
+            <div class="gallery-item"><img src="8.jpg" alt="Shop Front"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section location-bg">
+        <center><div class="section-title">Sampark Karein (Contact Us)</div></center>
+        <div class="location-container">
+            <div class="map-box">
+                <a href="https://www.google.com/maps/dir//26.141192,85.120315/@26.141192,85.120315,15z" target="_blank" title="Click to open Google Maps">
+                    <img src="10.png" alt="Click to View Location on Map">
+                </a>
+                <p class="map-hint">👆 फोटो पर क्लिक करें और रास्ता देखें (Click map to get directions)</p>
+                <br>
+                <a href="https://www.google.com/maps/dir//26.141192,85.120315/@26.141192,85.120315,15z" target="_blank">
+                    <img src="9.png" alt="Click to View Location on Map">
+                </a>
+            </div>
+            <div class="contact-info">
+                <h2>Visit Us Today!</h2>
+                <p>हम आपकी बाइक को नया जैसा बना देंगे।</p>
+                <hr style="margin: 20px 0; border-color: #555;">
+                
+                <div class="contact-item">
+                    <span>📍 Pata (Address):</span>
+                    Saraiya - Motipur Rd, Jagiriya,<br>
+                    Basra Kazi, Muzaffarpur, Bihar 843123
+                </div>
+                
+                <div class="contact-item">
+                    <span>📞 Phone Number:</span>
+                    <a href="tel:+91-9304949904" style="color: white; text-decoration: none;">+91 9304949904</a>
+                    <a href="tel:+91-6299093724" style="color: white; text-decoration: none; display: block; margin-top: 5px;">+91 6299093724</a>
+                </div>
+
+                <div class="contact-item">
+                    <span>🕒 Opening Hours:</span>
+                    Subah 8:00 AM se Shaam 8:00 PM tak<br>
+                    (Everyday Open)
+                </div>
+                
+                
+                <a href="https://www.google.com/maps/dir//26.141192,85.120315/@26.141192,85.120315,15z" target="_blank" class="btn btn-map" style="text-align: center; width: 100%;">
+                    🗺️ रास्ता देखें (Get Directions)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Vishwakarma Work Shop. All Rights Reserved.</p>
+        <p>Desi Style. Professional Service.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('navLinks');
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
